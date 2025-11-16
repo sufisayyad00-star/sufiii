@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Card</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ffe6f2; /* light pink */
+        font-family: "Segoe UI", Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        width: 380px;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(255, 50, 120, 0.2);
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #ff4d88;
+        margin-bottom: 10px;
+        font-size: 28px;
+    }
+
+    p {
+        color: #b30059;
+        font-size: 18px;
+        margin: 0;
+    }
+
+    /* Button */
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #ff4d88;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #ff1a75;
+        transform: scale(1.05);
+    }
+
+    /* Hidden surprise message */
+    #surprise {
+        margin-top: 20px;
+        font-size: 18px;
+        color: #cc0066;
+        opacity: 0;
+        transition: opacity 1s ease;
+    }
+
+    /* floating hearts */
+    .heart {
+        position: absolute;
+        color: #ff4d88;
+        font-size: 25px;
+        animation: float 6s linear infinite;
+        opacity: 0.85;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) scale(0.8);
+            opacity: 0;
+        }
+        30% { opacity: 1; }
+        100% {
+            transform: translateY(-20vh) scale(1.2);
+            opacity: 0;
+        }
+    }
+
+    .gif-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.gif-gallery img {
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 6px 15px rgba(255, 0, 120, 0.28);
+    animation: pop 1.2s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+</style>
+</head>
+<body>
+
+    <!-- Hidden YouTube music -->
+<iframe 
+    id="bgMusic"
+    width="0" height="0"
+    src="https://www.youtube.com/embed/ivrumxRUz_Y?autoplay=1&loop=1&playlist=ivrumxRUz_Y&controls=0&mute=1"
+    frameborder="0"
+    allow="autoplay"
+    style="display:none;">
+</iframe>
+
+<script>
+    // Unmute music after first user interaction
+    document.addEventListener("click", () => {
+        let iframe = document.getElementById("bgMusic");
+        iframe.src = "https://www.youtube.com/embed/ivrumxRUz_Y?autoplay=1&loop=1&playlist=ivrumxRUz_Y&controls=0&mute=0";
+    }, { once: true });
+</script>
+
+<!-- Floating hearts -->
+<script>
+    for (let i = 0; i < 25; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+        heart.style.fontSize = (20 + Math.random() * 25) + "px";
+        document.body.appendChild(heart);
+    }
+</script>
+
+<div class="card">
+    <h1>To My Wifeyy ❤️</h1>
+    <p>You make my world brighter<br>and my heart happier every day.</p>
+
+    <button onclick="showSurprise()">Tap for a Surprise 💝</button>
+
+    <div id="surprise">You are the best thing that ever happened to me. even though me getting angry on you..You still choose to love me care about me I'm sooo sowwwy my baby for everthing i make you sad but do know that i really love you and and I promise I'II make sure to control my anger you're too presious to me🥺🥺🥺....I love you endlessly 💋💋💞</div>
+</div>
+
+<script>
+    function showSurprise() {
+        document.getElementById("surprise").style.opacity = "1";
+    }
+</script>
+
+</body>
+</html>
